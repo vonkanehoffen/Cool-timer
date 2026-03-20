@@ -11,6 +11,25 @@ npm run dev
 
 Build: `npm run build` · Preview: `npm run preview`
 
+## Deploy (GitHub Pages)
+
+This repo includes a workflow that builds with the correct asset path and publishes to **GitHub Pages** when you push to `main`.
+
+1. In the GitHub repo: **Settings → Pages**
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**
+3. Merge your work to `main` (or run the workflow manually via **Actions → Deploy to GitHub Pages → Run workflow**)
+
+The site will be available at `https://<your-username>.github.io/<repo-name>/`.
+
+To verify a production build locally with the same base path:
+
+```bash
+VITE_BASE_PATH=/Cool-timer/ npm run build
+npx vite preview
+```
+
+(Replace `Cool-timer` with your repository name if it differs.)
+
 ## Stack
 
 - Vite + React + TypeScript  
