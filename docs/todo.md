@@ -18,7 +18,7 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 - [x] Scaffold an Expo project with TypeScript and commands for web, Android and iOS.
 - [x] Establish folders for timer logic, shared UI and animation components.
-- [ ] Run the starter app in a browser, an Android emulator and an iOS simulator.
+- [x] Run the starter app in a browser, an Android emulator and an iOS simulator. Verified on 2026-09-13: Chromium, Pixel 8a API 36 and iPhone 16e / iOS 26.2, using SDK 57 Expo Go on native platforms. See [platform validation](platform-validation.md).
 - [ ] Prototype Skia rendering and Reanimated integration on all three platforms, including any required web initialization.
 - [ ] Prototype Three.js / React Three Fiber on all three platforms and document platform-specific setup.
 - [ ] Evaluate Rapier 2D and 3D where an initial animation needs physics; verify runtime compatibility before making either a dependency.
