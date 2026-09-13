@@ -4,7 +4,7 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 ## 1. Define the first release
 
-- [ ] Decide the supported duration range and the default timer duration.
+- [x] Decide the supported duration range and the default timer duration: **1 second to 24 hours**, inclusive; default **5 minutes**; hours/minutes/seconds inputs.
 - [ ] Define timer controls: start, pause, resume and reset; decide whether duration can change during a countdown.
 - [ ] Define completion behavior and whether sound, vibration or notifications belong in the first release.
 - [ ] Choose two initial animations with distinct visual styles to demonstrate interchangeability.
