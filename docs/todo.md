@@ -14,6 +14,8 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 ## 2. Set up Expo and validate rendering options
 
+- [x] Create and link the EAS project under **kane.clover**: [cool-timer](https://expo.dev/accounts/kane.clover/projects/cool-timer).
+
 - [x] Scaffold an Expo project with TypeScript and commands for web, Android and iOS.
 - [x] Establish folders for timer logic, shared UI and animation components.
 - [ ] Run the starter app in a browser, an Android emulator and an iOS simulator.

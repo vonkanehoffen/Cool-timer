@@ -23,4 +23,8 @@ Use Node.js 24 and npm. Install dependencies with `npm ci`.
 - `src/animations/`: animation contract, host and visual implementations.
 - `assets/`: starter icons, to be replaced before release.
 
+## EAS project
+
+Linked to [@kane.clover/cool-timer](https://expo.dev/accounts/kane.clover/projects/cool-timer). The owner and project ID are stored in `app.json`. Run `eas project:info` to verify the link. Build profiles and signing credentials are not yet configured.
+
 See [the concept](docs/concept.md) and [the todo list and agreed release behavior](docs/todo.md). The starter uses Expo's official [blank TypeScript template](https://docs.expo.dev/more/create-expo/). Native rendering compatibility and release builds have not yet been validated.
