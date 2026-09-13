@@ -6,6 +6,7 @@ Use Expo as the base framework and ensure it is deployable to web, Android and i
 
 Animations can be created using Skia, React Three Fiber and Rapier as their main tools:
 
+```text
 2D
 ────────────────────────
 Skia                 rendering
@@ -16,6 +17,7 @@ Reanimated           animation/state
 ────────────────────────
 Three.js / R3F       rendering
 Rapier 3D            physics
+```
 
 There should be a global UI for setting the timer and selecting the animation.
 

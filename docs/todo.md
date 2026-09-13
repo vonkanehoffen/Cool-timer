@@ -10,18 +10,18 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 - [x] Choose two initial animations with distinct visual styles:
   - **2D retro snake:** a snake gets longer and longer until it fills the screen, indicating time is up.
   - **3D falling gemstones:** gemstones drop from the top of the screen and gradually fill an invisible box bounded by the screen's edges, reaching a full screen at completion.
-- [ ] Decide how the timer behaves when the app is backgrounded or a browser tab is hidden, and whether an active timer survives an app restart.
+- [x] Define lifecycle behavior: running countdowns continue while the app is backgrounded or a browser tab is hidden and survive app restarts. Reopening restores the remaining time, or shows **“Time’s up!”** if the countdown finished meanwhile, without a late chime. Paused timers stay paused across restarts.
 
 ## 2. Set up Expo and validate rendering options
 
-- [ ] Scaffold an Expo project with TypeScript and commands for web, Android and iOS.
-- [ ] Establish folders for timer logic, shared UI and animation components.
+- [x] Scaffold an Expo project with TypeScript and commands for web, Android and iOS.
+- [x] Establish folders for timer logic, shared UI and animation components.
 - [ ] Run the starter app in a browser, an Android emulator and an iOS simulator.
 - [ ] Prototype Skia rendering and Reanimated integration on all three platforms, including any required web initialization.
 - [ ] Prototype Three.js / React Three Fiber on all three platforms and document platform-specific setup.
 - [ ] Evaluate Rapier 2D and 3D where an initial animation needs physics; verify runtime compatibility before making either a dependency.
 - [ ] Record the supported rendering combinations and choose the stack for each initial animation.
-- [ ] Set up formatting, linting and TypeScript checks.
+- [x] Set up formatting, linting and TypeScript checks.
 
 ## 3. Build the countdown engine
 
