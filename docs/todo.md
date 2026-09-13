@@ -1,0 +1,101 @@
+# Cool Timer — Todo
+
+Build an Expo countdown timer for web, Android and iOS with interchangeable animation components. Based on [the concept](concept.md).
+
+## 1. Define the first release
+
+- [ ] Decide the supported duration range and the default timer duration.
+- [ ] Define timer controls: start, pause, resume and reset; decide whether duration can change during a countdown.
+- [ ] Define completion behavior and whether sound, vibration or notifications belong in the first release.
+- [ ] Choose two initial animations with distinct visual styles to demonstrate interchangeability.
+- [ ] Decide how the timer behaves when the app is backgrounded or a browser tab is hidden, and whether an active timer survives an app restart.
+
+## 2. Set up Expo and validate rendering options
+
+- [ ] Scaffold an Expo project with TypeScript and commands for web, Android and iOS.
+- [ ] Establish folders for timer logic, shared UI and animation components.
+- [ ] Run the starter app in a browser, an Android emulator and an iOS simulator.
+- [ ] Prototype Skia rendering and Reanimated integration on all three platforms, including any required web initialization.
+- [ ] Prototype Three.js / React Three Fiber on all three platforms and document platform-specific setup.
+- [ ] Evaluate Rapier 2D and 3D where an initial animation needs physics; verify runtime compatibility before making either a dependency.
+- [ ] Record the supported rendering combinations and choose the stack for each initial animation.
+- [ ] Set up formatting, linting and TypeScript checks.
+
+## 3. Build the countdown engine
+
+- [ ] Keep countdown state independent of animation components.
+- [ ] Model idle, running, paused and completed states explicitly.
+- [ ] Implement duration selection, start, pause, resume and reset.
+- [ ] Calculate remaining time from elapsed time or a deadline so delayed callbacks do not accumulate drift.
+- [ ] Clamp remaining time to zero and trigger completion once per countdown.
+- [ ] Apply the agreed background, foreground and restart behavior.
+- [ ] Validate empty, invalid, zero and out-of-range duration inputs.
+- [ ] Expose consistent total-time and remaining-time values in a documented unit.
+
+## 4. Define the animation architecture
+
+- [ ] Define a shared TypeScript props contract containing `totalTime` and `timeRemaining`; document units and valid ranges.
+- [ ] Decide whether animations also need playback status to handle paused physics, idle visuals and resets without owning timer state.
+- [ ] Define how animations derive normalized progress, including the zero-duration case.
+- [ ] Create an animation registry with stable IDs, display names, components and any capability requirements.
+- [ ] Build a host that renders the selected animation and supplies the common props.
+- [ ] Allow switching animations during a countdown without resetting the timer.
+- [ ] Define reset, completion and unmount behavior; clean up animation loops, physics worlds and rendering resources.
+- [ ] Provide loading and fallback UI for unavailable or failed rendering engines.
+- [ ] Document how to add an animation component and register it without changing the timer engine.
+
+## 5. Build the shared timer UI
+
+- [ ] Design a responsive layout with a visual stage and global timer controls.
+- [ ] Add duration input with clear labels and validation feedback.
+- [ ] Display the remaining time as readable text independently of the animation.
+- [ ] Add start, pause/resume and reset controls with appropriate enabled states.
+- [ ] Add an animation selector with clear names and selection feedback.
+- [ ] Show a clear completed state and a way to run another countdown.
+- [ ] Support touch, keyboard navigation, visible focus, screen readers and sufficient contrast.
+- [ ] Respect reduced-motion preferences and provide a simpler visual option.
+- [ ] Handle mobile safe areas, portrait/landscape layouts and narrow browser widths.
+
+## 6. Implement the initial animations
+
+- [ ] Build the first animation using the shared contract and selected rendering stack.
+- [ ] Build a second animation to demonstrate swapping components without changes to timer logic.
+- [ ] Add physics only where it contributes to the chosen visual behavior.
+- [ ] Give each animation clear initial, in-progress and completed visuals.
+- [ ] Ensure switching into an animation midway through a countdown immediately reflects the current progress.
+- [ ] Ensure pause, resume and reset behave consistently across both animations.
+- [ ] Check frame rate, resource cleanup and battery impact on representative mobile hardware; simplify expensive effects as needed.
+
+## 7. Verify the first release manually
+
+- [ ] Run a full countdown on web, Android and iOS and confirm completion happens once.
+- [ ] Check pause/resume, reset, repeated countdowns and duration boundaries.
+- [ ] Switch animations while idle, running, paused and completed; confirm time remains consistent.
+- [ ] Check background/foreground transitions and hidden browser tabs against the agreed behavior.
+- [ ] Check rotation, resizing, keyboard use, screen-reader labels and reduced motion.
+- [ ] Check loading failures and unsupported rendering paths display a usable fallback.
+- [ ] Run lint and TypeScript checks and resolve outstanding issues.
+
+## 8. Prepare deployable builds and documentation
+
+- [ ] Configure app identity, icons, splash screen and platform settings.
+- [ ] Produce and verify a production web export, including rendering assets and engine initialization.
+- [ ] Configure Android and iOS release builds and verify each can be installed and launched.
+- [ ] Document local setup, development commands and platform build steps in a README.
+- [ ] Document timer lifecycle decisions, animation authoring instructions and known platform limitations.
+- [ ] Record remaining release blockers and select hosting/distribution destinations if publication is required.
+
+## Later enhancements
+
+- [ ] Expand the animation library with additional 2D, 3D and physics-driven themes.
+- [ ] Add duration presets and remember the preferred animation.
+- [ ] Add optional sound, haptics and completion notifications if deferred from the first release.
+- [ ] Add appearance customization and animation previews.
+
+## First-release completion criteria
+
+- A countdown can be configured, started, paused, resumed and reset on web, Android and iOS.
+- At least two animations use the common props contract and can be switched without affecting the countdown.
+- Shared controls and the textual time display remain usable regardless of the selected animation.
+- Completion and lifecycle behavior match the documented decisions.
+- Production artifacts can be generated for all three platforms, and a new animation can be added by following the authoring guide.
