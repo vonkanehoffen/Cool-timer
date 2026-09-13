@@ -6,8 +6,10 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 - [x] Decide the supported duration range and the default timer duration: **1 second to 24 hours**, inclusive; default **5 minutes**; hours/minutes/seconds inputs.
 - [x] Define timer controls: **Start**, **Pause**, **Resume** and **Reset**. Reset stops the countdown and restores the selected duration. Duration is editable before starting and after resetting or completing; it is locked while running or paused.
-- [ ] Define completion behavior and whether sound, vibration or notifications belong in the first release.
-- [ ] Choose two initial animations with distinct visual styles to demonstrate interchangeability.
+- [x] Define completion behavior: stop at zero, show the animation's finished state and **“Time’s up!”**, and offer **Start again** using the same duration. Include an optional short chime; defer vibration and background notifications.
+- [x] Choose two initial animations with distinct visual styles:
+  - **2D retro snake:** a snake gets longer and longer until it fills the screen, indicating time is up.
+  - **3D falling gemstones:** gemstones drop from the top of the screen and gradually fill an invisible box bounded by the screen's edges, reaching a full screen at completion.
 - [ ] Decide how the timer behaves when the app is backgrounded or a browser tab is hidden, and whether an active timer survives an app restart.
 
 ## 2. Set up Expo and validate rendering options
