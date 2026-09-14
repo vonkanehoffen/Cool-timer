@@ -69,12 +69,20 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 ## 5. Build the shared timer UI
 
-- [ ] Design a responsive layout with a visual stage and global timer controls.
+- [x] Design a responsive layout with a visual stage and global timer controls:
+      `TimerScreen` stacks the stage above the controls in portrait and places them
+      side by side once the window is wide and landscape.
 - [ ] Add duration input with clear labels and validation feedback.
-- [ ] Display the remaining time as readable text independently of the animation.
-- [ ] Add start, pause/resume and reset controls with appropriate enabled states.
+- [x] Display the remaining time as readable text independently of the animation:
+      `TimeDisplay` renders `M:SS`, or `H:MM:SS` past an hour, rounding seconds up so
+      it only reads zero at completion.
+- [x] Add start, pause/resume and reset controls with appropriate enabled states:
+      one primary control follows the status, and reset is disabled while idle and
+      until stored state has been restored.
 - [ ] Add an animation selector with clear names and selection feedback.
-- [ ] Show a clear completed state and a way to run another countdown.
+- [x] Show a clear completed state and a way to run another countdown: completion
+      shows **Time’s up!** with the time in the accent color and a **Start again**
+      control.
 - [ ] Support touch, keyboard navigation, visible focus, screen readers and sufficient contrast.
 - [ ] Respect reduced-motion preferences and provide a simpler visual option.
 - [ ] Handle mobile safe areas, portrait/landscape layouts and narrow browser widths.
