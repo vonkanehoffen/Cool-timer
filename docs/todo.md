@@ -27,14 +27,14 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 ## 3. Build the countdown engine
 
-- [ ] Keep countdown state independent of animation components.
-- [ ] Model idle, running, paused and completed states explicitly.
-- [ ] Implement duration selection, start, pause, resume and reset.
-- [ ] Calculate remaining time from elapsed time or a deadline so delayed callbacks do not accumulate drift.
-- [ ] Clamp remaining time to zero and trigger completion once per countdown.
-- [ ] Apply the agreed background, foreground and restart behavior.
-- [ ] Validate empty, invalid, zero and out-of-range duration inputs.
-- [ ] Expose consistent total-time and remaining-time values in a documented unit.
+- [x] Keep countdown state independent of animation components.
+- [x] Model idle, running, paused and completed states explicitly.
+- [x] Implement duration selection, start, pause, resume and reset.
+- [x] Calculate remaining time from elapsed time or a deadline so delayed callbacks do not accumulate drift.
+- [x] Clamp remaining time to zero and trigger completion once per countdown.
+- [x] Apply the agreed background, foreground and restart behavior.
+- [x] Validate empty, invalid, zero and out-of-range duration inputs.
+- [x] Expose consistent total-time and remaining-time values in a documented unit.
 
 ## 4. Define the animation architecture
 
