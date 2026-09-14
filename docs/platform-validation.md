@@ -16,10 +16,6 @@ No custom development-client build was required for the starter. This does not v
 
 Run `npx expo start --localhost --go` and use its Android/iOS shortcuts or open the web URL. The Android emulator needs a Metro port mapping (`adb -s emulator-5554 reverse tcp:8081 tcp:8081`) if Expo has not set it up.
 
-In this verification session, iOS showed “Could not connect to the server” at `exp://127.0.0.1:8081`. Opening `exp://localhost:8081` resolved it. With the simulator booted, use:
-
-```sh
-xcrun simctl openurl booted exp://localhost:8081
-```
+The user subsequently started Expo manually from Warp and confirmed that both Expo Go clients connect normally without workarounds. The earlier agent-launched session had an iOS connection failure; its cause is unconfirmed and may have been specific to the agent launch environment. No hostname workaround is required for normal development.
 
 The verification server used `CI=1` for noninteractive startup, which disables file watching. For development, start without `CI=1` to enable reloads.

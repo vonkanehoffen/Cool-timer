@@ -19,13 +19,15 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
     },
     "extra": {
       "eas": {
         "projectId": "3bee5ff6-299e-4911-b091-cb4ffb29fddd"
       }
     },
-    "owner": "kane.clover"
+    "owner": "kane.clover",
+    "plugins": ["expo-asset"]
   }
 }
