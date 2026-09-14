@@ -6,6 +6,7 @@
     "@expo/metro-runtime": "~57.0.15",
     "@react-three/fiber": "^9.7.0",
     "@shopify/react-native-skia": "2.6.2",
+    "cannon-es": "^0.20.0",
     "expo": "~57.0.22",
     "expo-asset": "~57.0.17",
     "expo-gl": "~57.0.2",

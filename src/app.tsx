@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import CannonProbe from './prototypes/cannon-probe';
 import SkiaProbe from './prototypes/skia-probe';
 import ThreeProbe from './prototypes/three-probe';
 import { RenderBoundary } from './prototypes/render-boundary';
@@ -43,6 +44,10 @@ export default function App() {
         {playing ? 'Motion running' : 'Motion paused'} ·{' '}
         {mounted ? 'Renderers mounted' : 'Renderers unmounted'}
       </Text>
+      <View style={styles.physicsCard}>
+        <Text style={styles.heading}>PHYSICS / CANNON-ES</Text>
+        <CannonProbe />
+      </View>
       <View style={styles.cards}>
         <View style={styles.card}>
           <Text style={styles.heading}>01 / Skia + Reanimated</Text>
@@ -106,6 +111,14 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     gap: 20,
+  },
+  physicsCard: {
+    backgroundColor: '#17212b',
+    padding: 16,
+    borderRadius: 16,
+    width: '100%',
+    maxWidth: 644,
+    gap: 12,
   },
   card: {
     backgroundColor: '#17212b',
