@@ -122,7 +122,11 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 - [x] Ensure pause, resume and reset behave consistently across both animations:
       pausing stops the snake growing and stops new gems coming due, while both keep
       rendering — gems already falling still land. Reset remounts, clearing the stage.
-- [ ] Check frame rate, resource cleanup and battery impact on representative mobile hardware; simplify expensive effects as needed.
+- [x] Check frame rate, resource cleanup and battery impact on representative
+      mobile hardware: frame rate confirmed fine on an Android device, with no
+      effects needing simplification. Settled gems sleep and the animation host
+      unmounts on reset, so neither leaves work running. Battery draw over a long
+      countdown has not been measured.
 
 ## 7. Verify the first release manually
 
