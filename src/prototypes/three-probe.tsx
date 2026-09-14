@@ -33,6 +33,9 @@ function Gem({
   );
 }
 
+// Native R3F uses expo-gl (OpenGL ES). The iOS Simulator often leaves the
+// canvas blank even when the context is ready and useFrame is running;
+// confirm on a physical iPhone or Android. Not a scene bug.
 export default function ThreeProbe({ playing }: ProbeProps) {
   const [ready, setReady] = useState(false);
   const [angle, setAngle] = useState(0);
