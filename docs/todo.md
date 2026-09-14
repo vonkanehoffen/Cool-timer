@@ -72,7 +72,10 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 - [x] Design a responsive layout with a visual stage and global timer controls:
       `TimerScreen` stacks the stage above the controls in portrait and places them
       side by side once the window is wide and landscape.
-- [ ] Add duration input with clear labels and validation feedback.
+- [x] Add duration input with clear labels and validation feedback: hours, minutes
+      and seconds inputs validated through `validateDurationFields`. An invalid entry
+      is explained and leaves the last valid duration in place, and the inputs lock
+      while a countdown is running or paused.
 - [x] Display the remaining time as readable text independently of the animation:
       `TimeDisplay` renders `M:SS`, or `H:MM:SS` past an hour, rounding seconds up so
       it only reads zero at completion.

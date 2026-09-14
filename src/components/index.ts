@@ -1,3 +1,5 @@
+export { DurationInput } from './duration-input';
+export type { DurationInputProps } from './duration-input';
 export { formatRemainingTime, TimeDisplay } from './time-display';
 export type { TimeDisplayProps } from './time-display';
 export { TimerButton } from './timer-button';

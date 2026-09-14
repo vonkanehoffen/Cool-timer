@@ -7,6 +7,7 @@ import {
   type AnimationId,
 } from '../animations';
 import { useCountdown } from '../timer';
+import { DurationInput } from './duration-input';
 import { colors } from './theme';
 import { TimeDisplay } from './time-display';
 import { TimerButton } from './timer-button';
@@ -31,6 +32,9 @@ export function TimerScreen() {
   const { width, height } = useWindowDimensions();
   const [animationId] = useState<AnimationId>(DEFAULT_ANIMATION_ID);
   const isWideLayout = width >= WIDE_LAYOUT_MIN_WIDTH && width > height;
+  const isDurationEditable =
+    timer.isHydrated &&
+    (timer.status === 'idle' || timer.status === 'completed');
 
   const onPrimaryPress = () => {
     if (timer.status === 'running') {
@@ -58,6 +62,11 @@ export function TimerScreen() {
           <TimeDisplay
             remainingTimeMs={timer.remainingTimeMs}
             status={timer.status}
+          />
+          <DurationInput
+            selectedDurationMs={timer.selectedDurationMs}
+            editable={isDurationEditable}
+            onChangeDuration={timer.setDuration}
           />
           <View style={styles.controls}>
             <TimerButton
