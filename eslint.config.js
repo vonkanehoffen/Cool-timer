@@ -6,7 +6,10 @@ module.exports = defineConfig([
   { ignores: ['dist/*'] },
   // React Three Fiber elements use Three.js properties, not DOM attributes.
   {
-    files: ['src/prototypes/three-probe.tsx'],
+    files: [
+      'src/animations/falling-gems.tsx',
+      'src/prototypes/three-probe.tsx',
+    ],
     rules: { 'react/no-unknown-property': 'off' },
   },
 ]);

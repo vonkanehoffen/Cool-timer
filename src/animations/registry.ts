@@ -1,3 +1,4 @@
+import FallingGems from './falling-gems';
 import PlainBar from './plain-bar';
 import RetroSnake from './retro-snake';
 import type { AnimationDefinition } from './types';
@@ -22,6 +23,15 @@ export const ANIMATIONS = [
       'A snake that lengthens across the screen until it fills it completely.',
     component: RetroSnake,
     requires: ['skia'],
+    reducedMotionSafe: false,
+  },
+  {
+    id: 'falling-gems',
+    name: 'Falling gems',
+    description:
+      'Gemstones that drop from above and fill the screen as time runs out.',
+    component: FallingGems,
+    requires: ['three', 'physics'],
     reducedMotionSafe: false,
   },
 ] as const satisfies readonly AnimationDefinition[];

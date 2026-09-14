@@ -66,6 +66,19 @@ the host's loading message.
    rename one), a display `name`, a `description` and the engines it `requires`.
 3. Nothing in `src/timer` changes.
 
+## The animations
+
 `plain-bar.tsx` is the reference implementation: engine-free, driven only by
 `progress` and `status`, and the simpler visual option for reduced-motion
 preferences.
+
+`retro-snake-scene.tsx` draws on Skia and animates its head glow with
+Reanimated. Its route through the grid is laid out once on mount, so its length
+is a plain function of `progress`.
+
+`falling-gems.tsx` renders with Three.js through React Three Fiber and simulates
+with `cannon-es`. It is the case the reconcile rule was written for: `progress`
+says how many gems should have dropped by now, and the pile catches up by
+spawning the difference. Pausing needs no case of its own — progress stops
+advancing, so no new gems come due, while the simulation keeps running and the
+gems already falling land as usual.

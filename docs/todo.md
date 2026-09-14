@@ -108,11 +108,20 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
       each render, and it follows a route that wanders through every cell of the
       grid exactly once, so finishing the route fills the screen. Verified on web;
       native still to check.
-- [ ] Build a second animation to demonstrate swapping components without changes to timer logic.
-- [ ] Add physics only where it contributes to the chosen visual behavior.
-- [ ] Give each animation clear initial, in-progress and completed visuals.
-- [ ] Ensure switching into an animation midway through a countdown immediately reflects the current progress.
-- [ ] Ensure pause, resume and reset behave consistently across both animations.
+- [x] Build a second animation to demonstrate swapping components without changes
+      to timer logic: falling gems on Three.js + React Three Fiber + `cannon-es`.
+- [x] Add physics only where it contributes to the chosen visual behavior: only the
+      gems simulate. The bar and the snake are drawn straight from progress.
+- [x] Give each animation clear initial, in-progress and completed visuals: an empty
+      bar, a resting snake and an empty box; then filling, lengthening and piling up;
+      then a full bar, a snake filling the screen and a full box.
+- [x] Ensure switching into an animation midway through a countdown immediately
+      reflects the current progress: verified by switching to the snake on a completed
+      countdown, which filled at once, and to the gems partway through, which dropped
+      the gems already due.
+- [x] Ensure pause, resume and reset behave consistently across both animations:
+      pausing stops the snake growing and stops new gems coming due, while both keep
+      rendering — gems already falling still land. Reset remounts, clearing the stage.
 - [ ] Check frame rate, resource cleanup and battery impact on representative mobile hardware; simplify expensive effects as needed.
 
 ## 7. Verify the first release manually
