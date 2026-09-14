@@ -38,15 +38,34 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 ## 4. Define the animation architecture
 
-- [ ] Define a shared TypeScript props contract containing `totalTime` and `timeRemaining`; document units and valid ranges.
-- [ ] Decide whether animations also need playback status to handle paused physics, idle visuals and resets without owning timer state.
-- [ ] Define how animations derive normalized progress, including the zero-duration case.
-- [ ] Create an animation registry with stable IDs, display names, components and any capability requirements.
-- [ ] Build a host that renders the selected animation and supplies the common props.
-- [ ] Allow switching animations during a countdown without resetting the timer.
-- [ ] Define reset, completion and unmount behavior; clean up animation loops, physics worlds and rendering resources.
-- [ ] Provide loading and fallback UI for unavailable or failed rendering engines.
-- [ ] Document how to add an animation component and register it without changing the timer engine.
+- [x] Define a shared TypeScript props contract: `AnimationProps` carries
+      `totalTimeMs`, `timeRemainingMs`, `progress` and `status`. Units and ranges are
+      documented in [the authoring guide](../src/animations/README.md); the `Ms` suffix
+      matches the timer engine's contract.
+- [x] Decide whether animations also need playback status: **yes** — animations
+      receive the timer status alongside the time values, and use it for idle visuals,
+      resets and progress-driven behavior. Physics does **not** pause: simulations keep
+      running while a countdown is paused, they simply stop being driven forward.
+- [x] Define how animations derive normalized progress: the host computes it once
+      with `toProgress` and passes it to every animation. A zero-length or invalid
+      duration resolves to `1` rather than dividing by zero.
+- [x] Create an animation registry: `src/animations/registry.ts` holds stable IDs,
+      display names, descriptions, components and required engines, and derives the
+      `AnimationId` union from its entries.
+- [x] Build a host: `AnimationHost` renders the selected animation and supplies the
+      common props.
+- [x] Allow switching animations during a countdown: the host owns no countdown
+      state, so switching mounts a different component against the same running timer.
+- [x] Define reset, completion and unmount behavior: a reset returns the timer to
+      `idle` and the host remounts the animation, so cleanup happens through ordinary
+      effect teardown and no separate reset path is needed. `completed` draws the
+      finished state.
+- [x] Provide loading and fallback UI: `AnimationBoundary` catches per-animation
+      render and engine-initialization failures, a `Suspense` fallback covers engines
+      loaded asynchronously, and an unknown stored animation ID degrades to a message.
+- [x] Document how to add an animation component: see [the authoring
+      guide](../src/animations/README.md). `plain-bar` is the engine-free reference
+      implementation and the simpler visual option for reduced-motion preferences.
 
 ## 5. Build the shared timer UI
 
