@@ -50,10 +50,11 @@ export function TimerScreen() {
     (timer.status === 'idle' || timer.status === 'completed');
   // A reduced-motion preference picks a still animation, but never overrides one
   // the viewer selected themselves.
-  const animationId =
-    prefersReducedMotion && !animationChoice.isViewerChoice
-      ? getReducedMotionAnimationId()
-      : animationChoice.id;
+  const isReducedMotionDefault =
+    prefersReducedMotion && !animationChoice.isViewerChoice;
+  const animationId = isReducedMotionDefault
+    ? getReducedMotionAnimationId()
+    : animationChoice.id;
 
   const onPrimaryPress = () => {
     if (timer.status === 'running') {
@@ -114,7 +115,7 @@ export function TimerScreen() {
           <AnimationSelector
             selectedId={animationId}
             onSelect={(id) => setAnimationChoice({ id, isViewerChoice: true })}
-            prefersReducedMotion={prefersReducedMotion}
+            prefersReducedMotion={isReducedMotionDefault}
           />
         </View>
       </View>

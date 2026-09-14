@@ -1,4 +1,5 @@
 import PlainBar from './plain-bar';
+import RetroSnake from './retro-snake';
 import type { AnimationDefinition } from './types';
 
 /**
@@ -13,6 +14,15 @@ export const ANIMATIONS = [
     component: PlainBar,
     requires: [],
     reducedMotionSafe: true,
+  },
+  {
+    id: 'retro-snake',
+    name: 'Retro snake',
+    description:
+      'A snake that lengthens across the screen until it fills it completely.',
+    component: RetroSnake,
+    requires: ['skia'],
+    reducedMotionSafe: false,
   },
 ] as const satisfies readonly AnimationDefinition[];
 

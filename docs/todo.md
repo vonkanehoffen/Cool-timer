@@ -103,7 +103,10 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 
 ## 6. Implement the initial animations
 
-- [ ] Build the first animation using the shared contract and selected rendering stack.
+- [x] Build the first animation using the shared contract and selected rendering
+      stack: the retro snake on Skia + Reanimated. Its length is read from `progress`
+      each render and it follows a fixed boustrophedon path, so finishing the path
+      fills the screen. Verified on web; native still to check.
 - [ ] Build a second animation to demonstrate swapping components without changes to timer logic.
 - [ ] Add physics only where it contributes to the chosen visual behavior.
 - [ ] Give each animation clear initial, in-progress and completed visuals.
