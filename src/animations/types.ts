@@ -48,4 +48,10 @@ export type AnimationDefinition = {
   description: string;
   component: AnimationComponent;
   requires: readonly AnimationCapability[];
+  /**
+   * True when the animation stays within a reduced-motion preference: no
+   * sustained or large-scale movement. The UI selects one of these by default
+   * when the device asks for reduced motion.
+   */
+  reducedMotionSafe: boolean;
 };

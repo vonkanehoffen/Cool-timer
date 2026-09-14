@@ -1,3 +1,5 @@
+export { AnimationSelector } from './animation-selector';
+export type { AnimationSelectorProps } from './animation-selector';
 export { DurationInput } from './duration-input';
 export type { DurationInputProps } from './duration-input';
 export { formatRemainingTime, TimeDisplay } from './time-display';
@@ -6,3 +8,4 @@ export { TimerButton } from './timer-button';
 export type { TimerButtonProps } from './timer-button';
 export { TimerScreen } from './timer-screen';
 export { colors } from './theme';
+export { useReducedMotion } from './use-reduced-motion';

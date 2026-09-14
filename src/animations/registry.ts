@@ -12,6 +12,7 @@ export const ANIMATIONS = [
     description: 'A bar that fills as the countdown elapses.',
     component: PlainBar,
     requires: [],
+    reducedMotionSafe: true,
   },
 ] as const satisfies readonly AnimationDefinition[];
 
@@ -25,6 +26,16 @@ export const DEFAULT_ANIMATION_ID: AnimationId = 'plain-bar';
  */
 export function findAnimation(id: string): AnimationDefinition | undefined {
   return ANIMATIONS.find((animation) => animation.id === id);
+}
+
+/**
+ * The animation to prefer when the device asks for reduced motion, falling back
+ * to the default when every animation moves.
+ */
+export function getReducedMotionAnimationId(): AnimationId {
+  const animation = ANIMATIONS.find((entry) => entry.reducedMotionSafe);
+
+  return animation?.id ?? DEFAULT_ANIMATION_ID;
 }
 
 export function getAnimation(id: AnimationId): AnimationDefinition {

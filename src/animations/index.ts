@@ -7,6 +7,7 @@ export {
   DEFAULT_ANIMATION_ID,
   findAnimation,
   getAnimation,
+  getReducedMotionAnimationId,
 } from './registry';
 export type { AnimationId } from './registry';
 export type {

@@ -82,13 +82,24 @@ Build an Expo countdown timer for web, Android and iOS with interchangeable anim
 - [x] Add start, pause/resume and reset controls with appropriate enabled states:
       one primary control follows the status, and reset is disabled while idle and
       until stored state has been restored.
-- [ ] Add an animation selector with clear names and selection feedback.
+- [x] Add an animation selector with clear names and selection feedback:
+      `AnimationSelector` lists the registry entries and marks the selected one.
+      Switching leaves the countdown untouched.
 - [x] Show a clear completed state and a way to run another countdown: completion
       shows **Time’s up!** with the time in the accent color and a **Start again**
       control.
-- [ ] Support touch, keyboard navigation, visible focus, screen readers and sufficient contrast.
-- [ ] Respect reduced-motion preferences and provide a simpler visual option.
-- [ ] Handle mobile safe areas, portrait/landscape layouts and narrow browser widths.
+- [x] Support touch, keyboard navigation, visible focus, screen readers and
+      sufficient contrast: controls carry roles, labels and disabled/selected state,
+      and the status line is a polite live region. Tab order and focus rings verified
+      on web; screen-reader passes on each platform belong to manual verification.
+- [x] Respect reduced-motion preferences and provide a simpler visual option:
+      registry entries declare `reducedMotionSafe`, and a device asking for reduced
+      motion gets a still animation by default, with an explanation. An explicit
+      choice still wins. Verified in Chrome with reduced motion forced on.
+- [x] Handle mobile safe areas, portrait/landscape layouts and narrow browser
+      widths: safe-area insets are added to the screen gutter, and the layout stacks
+      or splits with the window. Portrait and wide layouts verified on web; device
+      safe areas belong to manual verification.
 
 ## 6. Implement the initial animations
 

@@ -64,6 +64,7 @@ export function DurationInput({
           <View key={key} style={styles.field}>
             <TextInput
               accessibilityLabel={label}
+              accessibilityState={{ disabled: !editable }}
               editable={editable}
               inputMode="numeric"
               maxLength={maxLength}

@@ -1,19 +1,26 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   AnimationHost,
   DEFAULT_ANIMATION_ID,
+  getReducedMotionAnimationId,
   type AnimationId,
 } from '../animations';
 import { useCountdown } from '../timer';
+import { AnimationSelector } from './animation-selector';
 import { DurationInput } from './duration-input';
 import { colors } from './theme';
 import { TimeDisplay } from './time-display';
 import { TimerButton } from './timer-button';
+import { useReducedMotion } from './use-reduced-motion';
 
 /** Wide enough to put the controls beside the stage rather than below it. */
 const WIDE_LAYOUT_MIN_WIDTH = 720;
+
+/** Gutter around the whole screen, before safe-area insets are added. */
+const LAYOUT_PADDING = 20;
 
 const PRIMARY_LABELS = {
   idle: 'Start',
@@ -30,11 +37,23 @@ const PRIMARY_LABELS = {
 export function TimerScreen() {
   const timer = useCountdown();
   const { width, height } = useWindowDimensions();
-  const [animationId] = useState<AnimationId>(DEFAULT_ANIMATION_ID);
+  const prefersReducedMotion = useReducedMotion();
+  const insets = useSafeAreaInsets();
+  const [animationChoice, setAnimationChoice] = useState({
+    id: DEFAULT_ANIMATION_ID as AnimationId,
+    isViewerChoice: false,
+  });
+
   const isWideLayout = width >= WIDE_LAYOUT_MIN_WIDTH && width > height;
   const isDurationEditable =
     timer.isHydrated &&
     (timer.status === 'idle' || timer.status === 'completed');
+  // A reduced-motion preference picks a still animation, but never overrides one
+  // the viewer selected themselves.
+  const animationId =
+    prefersReducedMotion && !animationChoice.isViewerChoice
+      ? getReducedMotionAnimationId()
+      : animationChoice.id;
 
   const onPrimaryPress = () => {
     if (timer.status === 'running') {
@@ -48,7 +67,18 @@ export function TimerScreen() {
 
   return (
     <View style={styles.root}>
-      <View style={[styles.layout, isWideLayout && styles.layoutWide]}>
+      <View
+        style={[
+          styles.layout,
+          isWideLayout && styles.layoutWide,
+          {
+            paddingTop: LAYOUT_PADDING + insets.top,
+            paddingBottom: LAYOUT_PADDING + insets.bottom,
+            paddingLeft: LAYOUT_PADDING + insets.left,
+            paddingRight: LAYOUT_PADDING + insets.right,
+          },
+        ]}
+      >
         <View style={styles.stage}>
           <AnimationHost
             animationId={animationId}
@@ -81,6 +111,11 @@ export function TimerScreen() {
               disabled={!timer.isHydrated || timer.status === 'idle'}
             />
           </View>
+          <AnimationSelector
+            selectedId={animationId}
+            onSelect={(id) => setAnimationChoice({ id, isViewerChoice: true })}
+            prefersReducedMotion={prefersReducedMotion}
+          />
         </View>
       </View>
       <StatusBar style="light" />
@@ -90,7 +125,7 @@ export function TimerScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
-  layout: { flex: 1, padding: 20, gap: 20 },
+  layout: { flex: 1, gap: 20 },
   layoutWide: { flexDirection: 'row', alignItems: 'stretch' },
   stage: {
     flex: 1,
@@ -104,7 +139,7 @@ const styles = StyleSheet.create({
   panel: {
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 24,
+    gap: 20,
     paddingVertical: 8,
   },
   panelWide: { width: 320, paddingVertical: 0 },
