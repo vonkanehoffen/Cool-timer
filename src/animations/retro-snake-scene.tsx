@@ -1,5 +1,12 @@
-import { Canvas, Group, RoundedRect } from '@shopify/react-native-skia';
-import { useEffect, useState } from 'react';
+import {
+  Canvas,
+  Circle,
+  Group,
+  Path,
+  Skia,
+  type SkPath,
+} from '@shopify/react-native-skia';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import {
   cancelAnimation,
@@ -7,18 +14,20 @@ import {
   useSharedValue,
   withRepeat,
   withTiming,
+  type SharedValue,
 } from 'react-native-reanimated';
+import { createSnakePath, type GridPoint } from './snake-path';
 import type { AnimationProps } from './types';
 
-const PREFERRED_CELL_SIZE = 28;
+const PREFERRED_CELL_SIZE = 30;
 const MIN_COLUMNS = 6;
 const MIN_ROWS = 4;
 /** Length of the snake before a countdown starts, in cells. */
-const RESTING_LENGTH = 3;
-const SEGMENT_SCALE = 0.82;
-
-const TAIL_RGB = [47, 90, 42];
-const HEAD_RGB = [184, 255, 101];
+const RESTING_LENGTH = 4;
+/** Body thickness as a fraction of a cell, leaving a gap between coils. */
+const BODY_SCALE = 0.76;
+const BODY_COLOR = 'rgb(106, 173, 68)';
+const HEAD_COLOR = '#b8ff65';
 
 type Grid = {
   columns: number;
@@ -28,12 +37,18 @@ type Grid = {
   offsetY: number;
 };
 
+/** The route is built from 2x2 blocks, so both dimensions have to be even. */
+function toEven(value: number): number {
+  return Math.max(2, value - (value % 2));
+}
+
 function measureGrid(width: number, height: number): Grid {
-  const columns = Math.max(
-    MIN_COLUMNS,
-    Math.floor(width / PREFERRED_CELL_SIZE),
+  const columns = toEven(
+    Math.max(MIN_COLUMNS, Math.floor(width / PREFERRED_CELL_SIZE)),
   );
-  const rows = Math.max(MIN_ROWS, Math.floor(height / PREFERRED_CELL_SIZE));
+  const rows = toEven(
+    Math.max(MIN_ROWS, Math.floor(height / PREFERRED_CELL_SIZE)),
+  );
   const cellSize = Math.min(width / columns, height / rows);
 
   return {
@@ -43,30 +58,6 @@ function measureGrid(width: number, height: number): Grid {
     offsetX: (width - columns * cellSize) / 2,
     offsetY: (height - rows * cellSize) / 2,
   };
-}
-
-/**
- * The snake grows along a fixed boustrophedon path: left to right across one
- * row, right to left across the next. Following it to the end covers every
- * cell, which is what makes a finished countdown fill the screen.
- */
-function cellPosition(index: number, grid: Grid) {
-  const row = Math.floor(index / grid.columns);
-  const indexInRow = index % grid.columns;
-  const column = row % 2 === 0 ? indexInRow : grid.columns - 1 - indexInRow;
-
-  return {
-    x: grid.offsetX + column * grid.cellSize,
-    y: grid.offsetY + row * grid.cellSize,
-  };
-}
-
-function segmentColor(position: number): string {
-  const channels = TAIL_RGB.map((tail, index) =>
-    Math.round(tail + (HEAD_RGB[index] - tail) * position),
-  );
-
-  return `rgb(${channels[0]}, ${channels[1]}, ${channels[2]})`;
 }
 
 /**
@@ -80,13 +71,16 @@ export default function RetroSnakeScene({ progress, status }: AnimationProps) {
   const [size, setSize] = useState<{ width: number; height: number } | null>(
     null,
   );
+  // Fixed for the life of this snake, so its route holds still while it grows.
+  // A reset remounts the animation, which lays out a fresh route.
+  const [seed] = useState(() => Math.floor(Math.random() * 0x7fffffff));
   const headGlow = useSharedValue(0.35);
 
   // The glow keeps breathing while the countdown is paused: pausing stops the
   // snake growing, it does not freeze the rendering.
   useEffect(() => {
     headGlow.value = withRepeat(
-      withTiming(0.75, { duration: 900, easing: Easing.inOut(Easing.quad) }),
+      withTiming(0.8, { duration: 900, easing: Easing.inOut(Easing.quad) }),
       -1,
       true,
     );
@@ -110,10 +104,12 @@ export default function RetroSnakeScene({ progress, status }: AnimationProps) {
     <View onLayout={onLayout} style={styles.root}>
       {size === null ? null : (
         <SnakeCanvas
-          grid={measureGrid(size.width, size.height)}
           headGlow={headGlow}
+          height={size.height}
           progress={progress}
+          seed={seed}
           status={status}
+          width={size.width}
         />
       )}
     </View>
@@ -121,53 +117,98 @@ export default function RetroSnakeScene({ progress, status }: AnimationProps) {
 }
 
 type SnakeCanvasProps = Pick<AnimationProps, 'progress' | 'status'> & {
-  grid: Grid;
-  headGlow: ReturnType<typeof useSharedValue<number>>;
+  width: number;
+  height: number;
+  seed: number;
+  headGlow: SharedValue<number>;
 };
 
-function SnakeCanvas({ grid, headGlow, progress, status }: SnakeCanvasProps) {
-  const totalCells = grid.columns * grid.rows;
-  const grownCells = Math.round(progress * totalCells);
+function SnakeCanvas({
+  headGlow,
+  height,
+  progress,
+  seed,
+  status,
+  width,
+}: SnakeCanvasProps) {
+  const grid = useMemo(() => measureGrid(width, height), [width, height]);
+  const route = useMemo(
+    () => createSnakePath(grid.columns, grid.rows, seed),
+    [grid.columns, grid.rows, seed],
+  );
+
+  const grownCells = Math.round(progress * route.length);
   const length =
     status === 'idle'
-      ? RESTING_LENGTH
-      : Math.min(totalCells, Math.max(RESTING_LENGTH, grownCells));
-  const segmentSize = grid.cellSize * SEGMENT_SCALE;
-  const segmentInset = (grid.cellSize - segmentSize) / 2;
-  const cornerRadius = segmentSize / 4;
-  const head = cellPosition(length - 1, grid);
+      ? Math.min(route.length, RESTING_LENGTH)
+      : Math.min(route.length, Math.max(RESTING_LENGTH, grownCells));
+  const bodyWidth = grid.cellSize * BODY_SCALE;
+  const body = useMemo(
+    () => buildBody(route, length, grid),
+    [grid, length, route],
+  );
+  const head = cellCenter(route[length - 1], grid);
 
   return (
     <Canvas style={StyleSheet.absoluteFill}>
       <Group opacity={status === 'paused' ? 0.72 : 1}>
-        {Array.from({ length }, (_, index) => {
-          const { x, y } = cellPosition(index, grid);
-
-          return (
-            <RoundedRect
-              color={segmentColor(length === 1 ? 1 : index / (length - 1))}
-              height={segmentSize}
-              key={index}
-              r={cornerRadius}
-              width={segmentSize}
-              x={x + segmentInset}
-              y={y + segmentInset}
-            />
-          );
-        })}
+        <Path
+          color={BODY_COLOR}
+          path={body}
+          strokeCap="round"
+          strokeJoin="round"
+          strokeWidth={bodyWidth}
+          style="stroke"
+        />
+        <Circle
+          color={HEAD_COLOR}
+          cx={head.x}
+          cy={head.y}
+          r={bodyWidth * 0.5}
+        />
       </Group>
       <Group opacity={headGlow}>
-        <RoundedRect
-          color="#b8ff65"
-          height={grid.cellSize}
-          r={cornerRadius}
-          width={grid.cellSize}
-          x={head.x}
-          y={head.y}
+        <Circle
+          color={HEAD_COLOR}
+          cx={head.x}
+          cy={head.y}
+          r={bodyWidth * 0.72}
         />
       </Group>
     </Canvas>
   );
+}
+
+function cellCenter(point: GridPoint, grid: Grid) {
+  return {
+    x: grid.offsetX + (point.column + 0.5) * grid.cellSize,
+    y: grid.offsetY + (point.row + 0.5) * grid.cellSize,
+  };
+}
+
+/**
+ * Draws the body as a single stroked line through the cells the snake occupies,
+ * rather than a square per cell, so it reads as one joined body. Round joins
+ * carry it around the corners of its route.
+ */
+function buildBody(route: GridPoint[], length: number, grid: Grid): SkPath {
+  const path = Skia.Path.Make();
+  const start = cellCenter(route[0], grid);
+
+  path.moveTo(start.x, start.y);
+
+  if (length === 1) {
+    // A zero-length stroke with a round cap draws the dot the snake starts as.
+    path.lineTo(start.x, start.y);
+  }
+
+  for (let step = 1; step < length; step += 1) {
+    const point = cellCenter(route[step], grid);
+
+    path.lineTo(point.x, point.y);
+  }
+
+  return path;
 }
 
 const styles = StyleSheet.create({ root: { flex: 1, width: '100%' } });
