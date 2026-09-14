@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import type { AnimationProps } from './types';
+import type { AnimationProps } from '../types';
 
 const TRACK_COLOR = 'rgba(255, 255, 255, 0.08)';
 const FILL_COLORS = {

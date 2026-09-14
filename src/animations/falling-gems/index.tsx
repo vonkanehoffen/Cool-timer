@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Color, Object3D, type InstancedMesh } from 'three';
+import type { AnimationProps } from '../types';
 import { Canvas, useFrame } from './fiber';
 import { createGemWorld } from './gems-world';
-import type { AnimationProps } from './types';
 
 const GEM_COLORS = ['#b8ff65', '#65e0ff', '#ff9ad5', '#ffd166', '#9d7bff'];
 /** Caught-up gems arrive over a few frames rather than all at once. */

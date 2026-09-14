@@ -1,6 +1,6 @@
 import { LoadSkiaWeb } from '@shopify/react-native-skia/lib/module/web';
 import { lazy } from 'react';
-import type { AnimationProps } from './types';
+import type { AnimationProps } from '../types';
 
 /**
  * On the web, Skia's CanvasKit WebAssembly has to be loaded before any Skia
@@ -10,7 +10,7 @@ import type { AnimationProps } from './types';
 const RetroSnakeScene = lazy(async () => {
   await LoadSkiaWeb({ locateFile: (file) => `/${file}` });
 
-  return import('./retro-snake-scene');
+  return import('./scene');
 });
 
 export default function RetroSnake(props: AnimationProps) {

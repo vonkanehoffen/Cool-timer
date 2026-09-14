@@ -16,8 +16,8 @@ import {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
+import type { AnimationProps } from '../types';
 import { createSnakePath, type GridPoint } from './snake-path';
-import type { AnimationProps } from './types';
 
 const PREFERRED_CELL_SIZE = 30;
 const MIN_COLUMNS = 6;
